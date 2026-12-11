@@ -75,7 +75,7 @@ export default function ReviewFormPage() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <section className="space-y-5 rounded-3xl border border-[#362822] bg-[#362822]/35 p-6 lg:col-span-6">
+      <section className="space-y-5 rounded-3xl bg-[#362822]/30 p-6 lg:col-span-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C28D39]">
             Personal Archive
@@ -86,7 +86,7 @@ export default function ReviewFormPage() {
         </div>
 
         {submitted && (
-          <div className="rounded-xl border border-[#C28D39]/50 bg-[#0D0D0D] px-4 py-3 text-xs text-[#C28D39]">
+          <div className="rounded-xl bg-[#0D0D0D]/90 px-4 py-3 text-xs text-[#C28D39]">
             Catatan film berhasil ditambahkan ke daftar lokal ArcHan.
           </div>
         )}
@@ -103,7 +103,7 @@ export default function ReviewFormPage() {
               value={formData.title}
               onChange={handleChange}
               placeholder="Contoh: Severance"
-              className="mt-1.5 w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+              className="mt-1.5 w-full rounded-xl bg-[#0D0D0D]/90 px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
             />
             {errors.title && <p className="mt-1 text-xs text-[#ff6b78]">{errors.title}</p>}
           </div>
@@ -123,7 +123,7 @@ export default function ReviewFormPage() {
                 value={formData.rating}
                 onChange={handleChange}
                 placeholder="9.0"
-                className="mt-1.5 w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+                className="mt-1.5 w-full rounded-xl bg-[#0D0D0D]/90 px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
               />
               {errors.rating && <p className="mt-1 text-xs text-[#ff6b78]">{errors.rating}</p>}
             </div>
@@ -139,7 +139,7 @@ export default function ReviewFormPage() {
                 value={formData.reviewer}
                 onChange={handleChange}
                 placeholder="Nama kamu"
-                className="mt-1.5 w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+                className="mt-1.5 w-full rounded-xl bg-[#0D0D0D]/90 px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
               />
               {errors.reviewer && (
                 <p className="mt-1 text-xs text-[#ff6b78]">{errors.reviewer}</p>
@@ -158,7 +158,7 @@ export default function ReviewFormPage() {
               value={formData.notes}
               onChange={handleChange}
               placeholder="Tulis kesan terhadap alur cerita, sinematografi, atau akting..."
-              className="mt-1.5 w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+              className="mt-1.5 w-full rounded-xl bg-[#0D0D0D]/90 px-4 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
             />
             {errors.notes && <p className="mt-1 text-xs text-[#ff6b78]">{errors.notes}</p>}
           </div>
@@ -178,7 +178,7 @@ export default function ReviewFormPage() {
         </h2>
 
         {userReviews.length === 0 ? (
-          <div className="rounded-2xl border border-[#362822] bg-[#362822]/25 p-8 text-center text-sm text-[#EFE5D2]/60">
+          <div className="rounded-3xl bg-[#362822]/25 p-8 text-center text-sm text-[#EFE5D2]/60">
             Belum ada catatan ulasan yang ditambahkan. Isi formulir di samping untuk menambahkan.
           </div>
         ) : (
@@ -186,11 +186,11 @@ export default function ReviewFormPage() {
             {userReviews.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-[#362822] bg-[#362822]/40 p-5"
+                className="rounded-2xl bg-[#362822]/35 p-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-bold text-[#EFE5D2]">{item.title}</h3>
-                  <span className="rounded-md bg-[#0D0D0D] px-2.5 py-1 text-xs font-bold text-[#C28D39]">
+                  <span className="rounded-md bg-[#0D0D0D]/90 px-2.5 py-1 text-xs font-bold text-[#C28D39]">
                     ★ {item.rating}/10
                   </span>
                 </div>
