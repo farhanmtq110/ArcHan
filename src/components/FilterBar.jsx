@@ -1,6 +1,6 @@
 export default function FilterBar({ search, genre, sort, genres = [], onChangeParam }) {
   return (
-    <div className="grid gap-3 rounded-2xl border border-[#362822] bg-[#362822]/40 p-4 md:grid-cols-12">
+    <div className="grid gap-3 rounded-2xl bg-[#362822]/30 p-3.5 md:grid-cols-12">
       <div className="md:col-span-5">
         <label htmlFor="search-input" className="sr-only">
           Cari judul film
@@ -11,7 +11,7 @@ export default function FilterBar({ search, genre, sort, genres = [], onChangePa
           value={search}
           onChange={(e) => onChangeParam('q', e.target.value)}
           placeholder="Cari judul film atau serial..."
-          className="w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-4 py-2.5 text-sm text-[#EFE5D2] placeholder-[#EFE5D2]/40 outline-none focus:border-[#C28D39]"
+          className="w-full rounded-xl bg-[#0D0D0D]/90 px-4 py-2.5 text-sm text-[#EFE5D2] placeholder-[#EFE5D2]/40 outline-none focus:ring-1 focus:ring-[#C28D39]/70"
         />
       </div>
 
@@ -23,7 +23,7 @@ export default function FilterBar({ search, genre, sort, genres = [], onChangePa
           id="genre-select"
           value={genre}
           onChange={(e) => onChangeParam('genre', e.target.value)}
-          className="w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-3.5 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+          className="w-full rounded-xl bg-[#0D0D0D]/90 px-3.5 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
         >
           <option value="all">Semua Genre</option>
           {genres.map((item) => (
@@ -42,7 +42,7 @@ export default function FilterBar({ search, genre, sort, genres = [], onChangePa
           id="sort-select"
           value={sort}
           onChange={(e) => onChangeParam('sort', e.target.value)}
-          className="w-full rounded-xl border border-[#362822] bg-[#0D0D0D] px-3.5 py-2.5 text-sm text-[#EFE5D2] outline-none focus:border-[#C28D39]"
+          className="w-full rounded-xl bg-[#0D0D0D]/90 px-3.5 py-2.5 text-sm text-[#EFE5D2] outline-none focus:ring-1 focus:ring-[#C28D39]/70"
         >
           <option value="rating-desc">Rating Tertinggi</option>
           <option value="title-asc">Judul (A - Z)</option>
