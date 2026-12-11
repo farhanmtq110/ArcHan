@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useMovies } from '../hooks/useMovies';
+import { useMovies } from '../hooks/UseMovies';
 import { useArcHan } from '../context/ArcHanContext';
 import Cover from '../components/Cover';
 import MovieCard from '../components/MovieCard';

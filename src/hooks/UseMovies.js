@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { fetchAllShows } from '../services/movieService';
+import { fetchAllShows } from '../services/MovieService';
 
 export function useMovies() {
   const [movies, setMovies] = useState([]);

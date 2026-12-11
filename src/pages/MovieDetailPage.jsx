@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { fetchShowById } from '../services/movieService';
+import { fetchShowById } from '../services/MovieService';
 import { useArcHan } from '../context/ArcHanContext';
 import StatusView from '../components/StatusView';
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useMovies } from '../hooks/useMovies';
+import { useMovies } from '../hooks/UseMovies';
 import FilterBar from '../components/FilterBar';
 import MovieCard from '../components/MovieCard';
 import Pagination from '../components/Pagination';
