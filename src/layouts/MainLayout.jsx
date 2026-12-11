@@ -12,12 +12,8 @@ export default function MainLayout() {
         onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
       />
 
-      <div
-        className={`transition-all duration-300 ${
-          isCollapsed ? 'lg:pl-20' : 'lg:pl-64'
-        }`}
-      >
-        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className={`transition-all duration-300 ${isCollapsed ? 'lg:pl-0' : 'lg:pl-64'}`}>
+        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <Outlet />
         </main>
 

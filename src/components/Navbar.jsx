@@ -75,15 +75,39 @@ export default function Navbar({ isCollapsed, onToggleCollapse }) {
         </nav>
       )}
 
-      {/* Sidebar Kiri Bisa Buka/Tutup (Desktop) */}
-      <aside
-        className={`hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:flex-col lg:justify-between lg:bg-[#0D0D0D] lg:py-8 lg:transition-all lg:duration-300 ${
-          isCollapsed ? 'lg:w-20 lg:px-3' : 'lg:w-64 lg:px-5'
-        }`}
-      >
-        <div className="space-y-8">
-          <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between px-1'}`}>
-            {!isCollapsed && (
+      {/* Mode Tertutup (Desktop): ArcHan naik ke atas, konten di bawahnya melebar penuh */}
+      {isCollapsed ? (
+        <header className="hidden lg:sticky lg:top-0 lg:z-30 lg:flex lg:w-full lg:items-center lg:justify-between lg:bg-[#0D0D0D]/95 lg:px-8 lg:py-5 lg:backdrop-blur">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="text-2xl font-extrabold tracking-tight text-[#EFE5D2]">
+              Arc<span className="text-[#C28D39]">Han</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              title="Buka sidebar"
+              aria-label="Buka sidebar"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#362822]/45 text-[#EFE5D2]/80 transition hover:bg-[#362822] hover:text-[#C28D39]"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <Link
+            to="/katalog?sort=rating-desc"
+            className="rounded-xl bg-[#362822]/35 px-3.5 py-2 text-xs font-semibold text-[#EFE5D2]/85 transition hover:text-[#C28D39]"
+          >
+            Watchlist: <span className="text-[#C28D39]">{watchlist.length}</span>
+          </Link>
+        </header>
+      ) : (
+        /* Mode Terbuka (Desktop): Sidebar di kiri memanjang ke bawah */
+        <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:justify-between lg:bg-[#0D0D0D] lg:px-5 lg:py-8">
+          <div className="space-y-8">
+            <div className="flex items-center justify-between px-1">
               <div>
                 <Link to="/" className="inline-block text-2xl font-extrabold tracking-tight text-[#EFE5D2]">
                   Arc<span className="text-[#C28D39]">Han</span>
@@ -92,84 +116,62 @@ export default function Navbar({ isCollapsed, onToggleCollapse }) {
                   Film &amp; Series Archive
                 </p>
               </div>
-            )}
 
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              title={isCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
-              aria-label={isCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#362822]/45 text-[#EFE5D2]/80 transition hover:bg-[#362822] hover:text-[#C28D39]"
-            >
-              {isCollapsed ? (
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              ) : (
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                title="Tutup sidebar"
+                aria-label="Tutup sidebar"
+                className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#362822]/45 text-[#EFE5D2]/80 transition hover:bg-[#362822] hover:text-[#C28D39]"
+              >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
-              )}
-            </button>
+              </button>
+            </div>
+
+            <nav className="flex flex-col space-y-2">
+              <NavLink to="/" end className={linkClass}>
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+                <span>Beranda</span>
+              </NavLink>
+
+              <NavLink to="/katalog" className={linkClass}>
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M7 4v16M17 4v16M3 12h4M17 12h4" />
+                </svg>
+                <span>Katalog</span>
+              </NavLink>
+
+              <NavLink to="/ulasan" className={linkClass}>
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                <span>Ulasan Lokal</span>
+              </NavLink>
+            </nav>
           </div>
 
-          <nav className="flex flex-col space-y-2">
-            <NavLink to="/" end className={linkClass} title="Beranda">
-              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-              </svg>
-              {!isCollapsed && <span>Beranda</span>}
-            </NavLink>
-
-            <NavLink to="/katalog" className={linkClass} title="Katalog">
-              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M7 4v16M17 4v16M3 12h4M17 12h4" />
-              </svg>
-              {!isCollapsed && <span>Katalog</span>}
-            </NavLink>
-
-            <NavLink to="/ulasan" className={linkClass} title="Ulasan Lokal">
-              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
-              </svg>
-              {!isCollapsed && <span>Ulasan Lokal</span>}
-            </NavLink>
-          </nav>
-        </div>
-
-        {/* Bagian Watchlist di Bawah Sidebar */}
-        <div className={`rounded-2xl bg-[#362822]/30 ${isCollapsed ? 'p-2.5 text-center' : 'p-4'}`}>
-          {isCollapsed ? (
+          <div className="rounded-2xl bg-[#362822]/30 p-4">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#C28D39]">
+              Watchlist Aktif
+            </p>
+            <p className="mt-1 text-2xl font-bold text-[#EFE5D2]">
+              {watchlist.length}{' '}
+              <span className="text-xs font-normal text-[#EFE5D2]/65">judul tersimpan</span>
+            </p>
             <Link
               to="/katalog?sort=rating-desc"
-              title={`Watchlist (${watchlist.length})`}
-              className="flex flex-col items-center gap-1 text-xs font-bold text-[#C28D39]"
+              className="mt-3 block rounded-xl bg-[#710912] px-3 py-2 text-center text-xs font-semibold text-[#EFE5D2] transition hover:bg-[#8c0d18]"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-              </svg>
-              <span>{watchlist.length}</span>
+              Lihat Katalog Rating
             </Link>
-          ) : (
-            <>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#C28D39]">
-                Watchlist Aktif
-              </p>
-              <p className="mt-1 text-2xl font-bold text-[#EFE5D2]">
-                {watchlist.length}{' '}
-                <span className="text-xs font-normal text-[#EFE5D2]/65">judul tersimpan</span>
-              </p>
-              <Link
-                to="/katalog?sort=rating-desc"
-                className="mt-3 block rounded-xl bg-[#710912] px-3 py-2 text-center text-xs font-semibold text-[#EFE5D2] transition hover:bg-[#8c0d18]"
-              >
-                Lihat Katalog Rating
-              </Link>
-            </>
-          )}
-        </div>
-      </aside>
+          </div>
+        </aside>
+      )}
     </>
   );
 }
