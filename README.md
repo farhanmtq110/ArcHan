@@ -1,16 +1,29 @@
-# React + Vite
+# ArcHan — Film & Series Archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi web katalog film dan serial interaktif berbasis **React**, **React Router**, **Vite**, dan **Tailwind CSS** yang mengambil data dari **TVMaze Public API**. Proyek ini disusun dengan arsitektur modular untuk memenuhi ketentuan tugas mata kuliah *Pengembangan Aplikasi Web*.
 
-Currently, two official plugins are available:
+## Fitur Utama
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Spotlight & Rekomendasi Beranda (`/`)**: Menampilkan judul unggulan dengan *switcher* interaktif serta daftar rekomendasi dengan rating tertinggi.
+* **Katalog Interaktif (`/katalog`)**:
+  * **Search**: Pencarian judul film atau serial berdasarkan kata kunci.
+  * **Filter**: Penyaringan berdasarkan genre.
+  * **Sorting**: Pengurutan data berdasarkan rating tertinggi, judul (`A - Z`), atau tanggal rilis terbaru.
+  * **Pagination**: Pembagian hasil katalog ke beberapa halaman.
+  * **URL State**: Menyimpan parameter `q`, `genre`, `sort`, dan `page` langsung pada query string URL.
+* **Halaman Detail (`/film/:id`)**: Menampilkan informasi lengkap judul (sinopsis, rating, status, bahasa, genre, tanggal rilis, durasi rata-rata, dan jaringan/channel) berdasarkan parameter dinamis `id` pada URL serta tombol simpan ke *Watchlist*.
+* **Ulasan & Catatan Lokal (`/ulasan`)**: Formulir *controlled component* dengan validasi wajib isi, panjang karakter minimum, rentang skor `1 - 10`, dan pesan *error* per kolom untuk menyimpan catatan ulasan lokal.
+* **Global State & Navigasi**: *Sidebar* yang bisa dibuka-tutup pada layar *desktop* dan menu responsif di *mobile* tanpa *reload* halaman penuh, dengan penyimpanan *Watchlist* dan *Ulasan Lokal* di `ArcHanContext`.
 
-## React Compiler
+## Struktur Folder
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── components/     # Komponen UI yang dapat digunakan ulang (Cover, Navbar, MovieCard, FilterBar, Pagination, StatusView)
+├── context/        # Global state menggunakan React Context API (ArcHanContext.jsx)
+├── hooks/          # Custom hook untuk mengambil & mengelola state data API (useMovies.js)
+├── layouts/        # Layout utama aplikasi dengan nested route Outlet (MainLayout.jsx)
+├── pages/          # Halaman utama (HomePage, CatalogPage, MovieDetailPage, ReviewFormPage)
+├── services/       # Modul akses TVMaze Public API (MovieService.js)
+├── App.jsx         # Konfigurasi routing React Router & provider context
+└── main.jsx        # Entry point aplikasi
