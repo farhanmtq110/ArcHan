@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchShowById } from '../services/movieService';
 import { useArcHan } from '../context/ArcHanContext';
@@ -12,7 +12,7 @@ export default function MovieDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const loadDetail = async () => {
+  const loadDetail = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -23,11 +23,11 @@ export default function MovieDetailPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     loadDetail();
-  }, [id]);
+  }, [loadDetail]);
 
   if (loading) return <StatusView type="loading" />;
   if (error) return <StatusView type="error" message={error} onRetry={loadDetail} />;
@@ -96,7 +96,7 @@ export default function MovieDetailPage() {
               ))}
             </div>
 
-            <p className="leading-relaxed text-sm text-[#EFE5D2]/80 md:text-base">
+            <p className="text-sm leading-relaxed text-[#EFE5D2]/80 md:text-base">
               {cleanSummary}
             </p>
 

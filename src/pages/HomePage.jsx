@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useMovies } from '../hooks/useMovies';
 import { useArcHan } from '../context/ArcHanContext';
-import HeroCover from '../components/HeroCover';
+import Cover from '../components/Cover';
 import MovieCard from '../components/MovieCard';
 import StatusView from '../components/StatusView';
 
@@ -31,7 +31,7 @@ export default function HomePage() {
 
       {!loading && !error && (
         <>
-          <HeroCover
+          <Cover
             featuredList={featuredList}
             activeIndex={activeIndex}
             onSelectFeatured={setActiveIndex}
