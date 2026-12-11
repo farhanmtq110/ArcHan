@@ -47,7 +47,7 @@ export default function MovieDetailPage() {
         ← Kembali ke Katalog
       </Link>
 
-      <div className="relative overflow-hidden rounded-3xl border border-[#362822] bg-[#362822]/30 p-6 md:p-10">
+      <div className="relative overflow-hidden rounded-3xl bg-[#362822]/25 p-6 md:p-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#710912]/35 blur-3xl"
@@ -55,7 +55,7 @@ export default function MovieDetailPage() {
 
         <div className="relative z-10 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4 lg:col-span-3">
-            <div className="overflow-hidden rounded-2xl border border-[#C28D39]/30 bg-[#0D0D0D]">
+            <div className="overflow-hidden rounded-2xl bg-[#0D0D0D]">
               {movie.image?.original || movie.image?.medium ? (
                 <img
                   src={movie.image.original || movie.image.medium}
@@ -72,7 +72,7 @@ export default function MovieDetailPage() {
 
           <div className="space-y-5 md:col-span-8 lg:col-span-9">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="rounded-md bg-[#0D0D0D] px-2.5 py-1 font-bold text-[#C28D39]">
+              <span className="rounded-md bg-[#0D0D0D]/90 px-2.5 py-1 font-bold text-[#C28D39]">
                 ★ {movie.rating?.average ?? 'N/A'}
               </span>
               <span className="rounded-md bg-[#710912]/60 px-2.5 py-1 font-semibold text-[#EFE5D2]">
@@ -89,7 +89,7 @@ export default function MovieDetailPage() {
               {movie.genres?.map((g) => (
                 <span
                   key={g}
-                  className="rounded-full border border-[#362822] bg-[#0D0D0D] px-3 py-1 text-xs text-[#EFE5D2]/85"
+                  className="rounded-full bg-[#0D0D0D]/85 px-3 py-1 text-xs text-[#EFE5D2]/85"
                 >
                   {g}
                 </span>
@@ -100,7 +100,7 @@ export default function MovieDetailPage() {
               {cleanSummary}
             </p>
 
-            <div className="grid grid-cols-2 gap-4 rounded-2xl border border-[#362822] bg-[#0D0D0D]/80 p-4 text-xs sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 rounded-2xl bg-[#0D0D0D]/75 p-4 text-xs sm:grid-cols-3">
               <div>
                 <p className="text-[#EFE5D2]/50">Tanggal Rilis</p>
                 <p className="mt-1 font-semibold text-[#EFE5D2]">{movie.premiered || '—'}</p>
@@ -130,7 +130,7 @@ export default function MovieDetailPage() {
 
               <Link
                 to="/ulasan"
-                className="rounded-xl border border-[#C28D39]/50 bg-[#0D0D0D] px-5 py-3 text-sm font-semibold text-[#EFE5D2] transition hover:border-[#C28D39]"
+                className="rounded-xl bg-[#0D0D0D]/85 px-5 py-3 text-sm font-semibold text-[#EFE5D2] transition hover:text-[#C28D39]"
               >
                 Tulis Catatan Tontonan
               </Link>
